@@ -30,3 +30,12 @@ Learn to frame a portrait: choose how close, place the frame, check it, and get 
 - Nothing that must not be cut is cut.
 
 Exceptions are listed with their reason at the top of `tests/suggestions.test.ts`. An exception that is no longer needed fails.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The pictures in `pictures/` are not part of it:
+
+- `woman-stands-near-shore.jpg` is by [Chermiti Mohamed](https://unsplash.com/@chermitovee) on
+  [Unsplash](https://unsplash.com/photos/woman-stands-near-shore-s4LRaqCoy34), under the
+  [Unsplash licence](https://unsplash.com/license).
+- `man-promenade-wide.jpg` and `man-promenade-close.jpg` were generated with Gemini.
