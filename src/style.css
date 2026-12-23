@@ -1,0 +1,99 @@
+:root { --ground: #b9b9b6; --ink: #161616; --fault: #ff6a13; --interest: #ffd60a; --nocut: #56b4ff; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; padding: 0 28px; background: var(--ground); color: var(--ink);
+  font: 16px/1.4 "Albert Sans", "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+button, .button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 0; border-radius: 6px;
+  background: transparent; font-weight: 600; cursor: pointer; }
+button:hover:not(:disabled), .button:hover { background: rgb(0 0 0 / .1); }
+button:disabled { color: #5a5a58; cursor: default; }
+:focus-visible, .button:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.line { border: 1px solid var(--ink); padding: 0 16px; }
+.primary { background: var(--ink); color: #fff; padding: 0 22px; }
+button.primary:hover:not(:disabled) { background: #3a3a3a; }
+select, input[type=text] { min-height: 44px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 6px; background: #fff; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; min-height: 60px; }
+h1 { width: 232px; font-size: 22px; }
+#title { font-size: 17px; font-weight: 500; }
+#credit { font-size: 14px; }
+#credit a { color: inherit; }
+.actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; position: relative; }
+#file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#pictures { position: absolute; z-index: 3; top: 48px; right: 0; display: grid; gap: 4px; width: 300px; padding: 8px; border-radius: 8px;
+  background: #fff; box-shadow: 0 8px 28px rgb(0 0 0 / .3); }
+#pictures button { gap: 12px; padding: 6px; text-align: left; }
+#pictures svg { flex: none; width: 90px; height: 60px; }
+#pictures [aria-pressed=true] { background: #e4e4e2; }
+
+main { display: flex; gap: 24px; align-items: flex-start; }
+#rail { flex: none; width: 232px; }
+#rail h2 { margin: 6px 0 8px; font-size: 16px; font-weight: 600; }
+#scale { display: grid; gap: 2px; }
+#scale button { gap: 12px; padding: 4px 10px 4px 4px; min-height: 58px; font-weight: 400; text-align: left; line-height: 1.2; }
+#scale b { display: block; font-weight: 600; }
+#scale small { display: block; margin-top: 2px; font-size: 14px; }
+#scale [aria-pressed=true] { background: #fff; }
+.figure { flex: none; width: 40px; height: 50px; }
+.figure .cut { fill: none; stroke: currentColor; stroke-width: 1.4; }
+#shape { display: flex; margin-top: 16px; }
+#shape button { flex: 1; justify-content: center; padding: 0 4px; border: 1px solid var(--ink); border-radius: 6px 0 0 6px; font-size: 15px; }
+#shape button + button { border-left: 0; border-radius: 0 6px 6px 0; }
+#shape [aria-pressed=true] { background: var(--ink); color: #fff; }
+
+#work { flex: 1; min-width: 0; }
+#work > div { --w: calc(max(340px, 100vh - var(--below, 224px)) * var(--ratio, 1.5)); width: min(100%, max(var(--w), 980px)); margin: 0 auto; }
+body.editing { --below: 288px; }
+#wrap { width: min(100%, var(--w)); margin: 0 auto; position: relative; overflow: hidden; aspect-ratio: var(--ratio, 1.5); }
+#stage, #result { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#stage { touch-action: none; user-select: none; -webkit-user-select: none; }
+#stage * { vector-effect: non-scaling-stroke; }
+.frame { fill: transparent; stroke: #fff; stroke-width: 2.5; }
+.grab { cursor: move; }
+.frame:focus { outline: none; }
+.frame:focus-visible { stroke-width: 5; }
+.corners { fill: none; stroke: #fff; stroke-width: 7; pointer-events: none; }
+.thirds { fill: none; stroke: #fff; stroke-opacity: .6; stroke-width: 1.2; pointer-events: none; }
+.hit { fill: transparent; }
+.nw, .se { cursor: nwse-resize; } .ne, .sw { cursor: nesw-resize; } .n, .s { cursor: ns-resize; } .e, .w { cursor: ew-resize; }
+.fault { fill: var(--fault); fill-opacity: .35; stroke: var(--fault); stroke-width: 3; pointer-events: none; }
+.move { fill: none; stroke: var(--fault); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.zone { fill: none; stroke-width: 2.5; pointer-events: none; }
+.under { fill: none; stroke: #161616; stroke-opacity: .55; stroke-width: 5; pointer-events: none; }
+.zone.interest { stroke: var(--interest); } .zone.nocut { stroke: var(--nocut); } .medium { stroke-dasharray: 6 5; }
+.gaze { fill: none; stroke: var(--interest); stroke-width: 3; pointer-events: none; }
+.point { fill: #fff; stroke: #161616; stroke-width: 2; cursor: grab; }
+.point.extra { fill: #cfe8ff; } .point.off { fill-opacity: .25; } .point.picked { fill: var(--fault); }
+.outline { fill: none; stroke: #fff; stroke-width: 2; pointer-events: none; }
+.handle { fill: #fff; stroke: #161616; cursor: nwse-resize; }
+
+#advice { position: absolute; left: 0; top: 0; width: 370px; max-width: 46%; padding: 12px 16px 14px; border-radius: 6px; background: #fff; pointer-events: none; }
+#advice h3 { font-size: 19px; line-height: 1.25; }
+#advice p { margin-top: 4px; }
+#bar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 24px; padding: 14px 0 16px; }
+.say { flex: 1 1 380px; }
+.say h2 { font-size: 24px; line-height: 1.15; }
+.say p { margin-top: 4px; font-size: 17px; max-width: 62ch; }
+#buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+#legend { display: flex; flex-wrap: wrap; gap: 6px 16px; flex-direction: column; padding-top: 18px; font-size: 15px; }
+#legend i { display: inline-block; width: 22px; height: 14px; margin-right: 6px; border: 3px solid var(--ink); border-radius: 7px; vertical-align: -2px; }
+#legend .interest { border-color: var(--interest); background: #161616; } #legend .nocut { border-color: var(--nocut); background: #161616; }
+#legend .dashed { border-style: dashed; }
+#editBar { padding: 14px 0 20px; display: grid; gap: 12px; }
+#editBar .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+#editBar .say { flex-basis: 420px; }
+#picked { min-height: 44px; }
+
+@media (max-width: 860px) {
+  body { padding: 0 14px; }
+  h1 { width: auto; }
+  main { flex-direction: column; align-items: stretch; gap: 12px; }
+  #rail { width: auto; }
+  #scale { display: flex; overflow-x: auto; }
+  #scale button { flex: none; }
+  #shape { margin-top: 8px; max-width: 260px; }
+  #legend { flex-direction: row; padding-top: 10px; }
+  #work { width: 100%; }
+}

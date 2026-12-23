@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hors-champ: learn to frame a portrait</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161616'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Hors-champ</h1>
+  <p id="title"></p>
+  <p id="credit"></p>
+  <div class="actions">
+    <button id="change" aria-expanded="false" aria-controls="pictures">Change picture</button>
+    <label class="button">Add my photo<input type="file" id="file" accept="image/*"></label>
+    <button id="adjust">Adjust points</button>
+    <div id="pictures" role="group" aria-label="Choose a picture" hidden></div>
+  </div>
+</header>
+
+<!-- The picture lives once in here; the stage, the result and every thumbnail reference it. -->
+<svg id="store" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- one image per entry of PICTURES, with the id "img-" + its key -->
+    <image id="img-promenade" href="/pictures/man-promenade-wide.jpg" width="1248" height="832"/>
+    <image id="img-beach" href="/pictures/woman-stands-near-shore.jpg" width="2400" height="1596"/>
+    <g id="pic"><use href="#img-promenade"/></g>
+  </defs>
+</svg>
+
+<main>
+  <nav id="rail" aria-label="Framing">
+    <div id="choices">
+    <h2>How close?</h2>
+    <div id="scale"></div>
+    <div id="shape" role="group" aria-label="Shape of the frame">
+      <button data-o="landscape">Landscape</button><button data-o="portrait">Portrait</button>
+    </div>
+    </div>
+    <p id="legend" hidden><span><i class="interest"></i>Interest</span><span><i class="nocut"></i>Do not cut</span><span><i class="dashed"></i>Dashed: matters less</span></p>
+  </nav>
+  <section id="work"><div>
+    <div id="wrap">
+      <svg id="stage" role="group" aria-label="The wide picture and your frame"></svg>
+      <svg id="result" role="img" aria-label="The cropped picture" hidden></svg>
+      <div id="advice" hidden><h3></h3><p></p></div>
+    </div>
+    <div id="bar">
+      <div class="say" aria-live="polite"><h2 id="name"></h2><p id="why"></p></div>
+      <div id="buttons">
+        <button id="zonesToggle" class="line">Show all zones</button>
+        <button id="preview" class="line"></button>
+        <button id="nextPoint" class="line"></button>
+        <button id="show" class="line">Show me one way</button>
+        <button id="check" class="primary">Check my frame</button>
+        <button id="again" class="primary">Let me try</button>
+        <button id="nextGoal" class="primary"></button>
+      </div>
+    </div>
+    <div id="editBar" hidden>
+      <div class="row">
+        <div class="say"><h2>Place the points on the person</h2><p>Drag each point into place, and the arrow tip to where the person looks. Click a point to set how much it matters.</p></div>
+        <button id="doneEdit" class="primary">Done, start framing</button>
+      </div>
+      <div class="row">
+        <button id="addElement" class="line">Add an element</button>
+        <label>The person looks
+          <select id="gaze"><option value="right">right</option><option value="left">left</option><option value="up">up</option><option value="down">down</option><option value="camera">at the camera</option><option value="arrow" hidden>along the arrow</option></select>
+        </label>
+      </div>
+      <div id="picked" class="row" hidden>
+        <input type="text" id="pickName" aria-label="Name of the element" maxlength="30"><b id="pickLabel"></b>
+        <label>Interest <select id="pickInterest"><option value="0">none</option><option value="1">medium</option><option value="2">high</option></select></label>
+        <label>Cutting it <select id="pickNocut"><option value="0">is fine</option><option value="1">is better avoided</option><option value="2">is a mistake</option></select></label>
+        <label id="pickHiddenWrap"><input type="checkbox" id="pickHidden"> Not visible in the picture</label>
+        <button id="pickRemove" class="line">Remove</button>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

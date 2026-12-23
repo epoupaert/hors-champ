@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "hors-champ", "runtimeExecutable": "/bin/zsh", "runtimeArgs": ["-c", ". \"$HOME/.nvm/nvm.sh\" && npm run dev -- --port 5173 --strictPort"], "port": 5173 }
+  ]
+}
